@@ -1,14 +1,53 @@
-"use client";
+'use client';
 
-export function 3dCardEffect(props: any) {
+import * as React from 'react';
+
+type DivProps = React.HTMLAttributes<HTMLDivElement>;
+
+type CardItemProps = DivProps & {
+  /** Optional depth hint for 3D effects; kept for API compatibility */
+  translateZ?: number | string;
+  as?: React.ElementType;
+};
+
+export function CardContainer({ className, ...props }: DivProps) {
   return (
-    <section className="w-full py-16 px-4 md:px-8">
-      <div className="max-w-6xl mx-auto">
-        {props.headline && <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{props.headline}</h2>}
-        {props.subheadline && <p className="text-lg text-muted-foreground mb-8 max-w-2xl">{props.subheadline}</p>}
-        {props.children}
-      </div>
-    </section>
+    <div
+      className={className}
+      style={{ perspective: '1000px' }}
+      {...props}
+    />
   );
 }
-export default 3dCardEffect;
+
+export function CardBody({ className, ...props }: DivProps) {
+  return (
+    <div
+      className={className}
+      style={{ transformStyle: 'preserve-3d' }}
+      {...props}
+    />
+  );
+}
+
+export function CardItem({ as, className, translateZ, style, ...props }: CardItemProps) {
+  const Comp: React.ElementType = as ?? 'div';
+
+  const z =
+    typeof translateZ === 'number'
+      ? `${translateZ}px`
+      : typeof translateZ === 'string'
+        ? translateZ
+        : undefined;
+
+  return (
+    <Comp
+      className={className}
+      style={{
+        ...(style ?? {}),
+        transform: z ? `translateZ(${z})` : style?.transform,
+      }}
+      {...props}
+    />
+  );
+}

@@ -30,13 +30,8 @@ const config: Config = {
         }
       },
       fontFamily: {
-        heading: ["var(--font-heading)", "serif"],
-        body: ["var(--font-body)", "system-ui", "sans-serif"]
-      },
-      borderRadius: {
-        lg: "0.5rem",
-        md: "calc(0.5rem - 2px)",
-        sm: "calc(0.5rem - 4px)"
+        heading: ["Merriweather", "serif"],
+        body: ["Open Sans", "ui-sans-serif", "system-ui", "sans-serif"]
       }
     }
   },

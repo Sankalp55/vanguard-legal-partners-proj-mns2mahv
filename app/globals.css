@@ -5,48 +5,45 @@
 @tailwind utilities;
 
 :root {
-  /* Typography */
-  --font-heading: "Merriweather";
-  --font-body: "Open Sans";
+  /* HSL values derived from blueprint hex palette */
+  --background: 216 52% 9%; /* #0B1422 */
+  --foreground: 210 40% 98%; /* #F1F5F9 */
 
-  /* Light theme (provided for completeness) */
-  --background: 216 50% 9%;
-  --foreground: 210 14% 95%;
+  --card: 216 53% 13%; /* #0F1D31 */
+  --border: 216 37% 21%; /* #22324A */
+  --ring: 43 89% 38%; /* #B8860B */
 
-  --primary: 43 89% 38%;
-  --primary-foreground: 216 50% 9%;
+  --primary: 43 89% 38%; /* #B8860B */
+  --primary-foreground: 210 53% 11%; /* #0D1B2A */
 
-  --secondary: 210 53% 11%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 210 53% 11%; /* #0D1B2A */
+  --secondary-foreground: 210 40% 98%; /* #F8FAFC */
 
-  --accent: 193 47% 33%;
+  --accent: 180 41% 30%; /* #2D6A6A */
 
-  --muted: 218 48% 12%;
-  --muted-foreground: 214 14% 76%;
-
-  --card: 216 48% 12%;
-  --border: 216 36% 21%;
-  --ring: 43 89% 38%;
+  --muted: 216 48% 14%; /* #121F33 */
+  --muted-foreground: 217 20% 77%; /* #B8C2D1 */
 }
 
 .dark {
-  --background: 216 50% 9%;
-  --foreground: 210 14% 95%;
+  /* Blueprint is dark-first; keep same tokens for .dark */
+  --background: 216 52% 9%;
+  --foreground: 210 40% 98%;
+
+  --card: 216 53% 13%;
+  --border: 216 37% 21%;
+  --ring: 43 89% 38%;
 
   --primary: 43 89% 38%;
-  --primary-foreground: 216 50% 9%;
+  --primary-foreground: 210 53% 11%;
 
   --secondary: 210 53% 11%;
   --secondary-foreground: 210 40% 98%;
 
-  --accent: 193 47% 33%;
+  --accent: 180 41% 30%;
 
-  --muted: 218 48% 12%;
-  --muted-foreground: 214 14% 76%;
-
-  --card: 216 48% 12%;
-  --border: 216 36% 21%;
-  --ring: 43 89% 38%;
+  --muted: 216 48% 14%;
+  --muted-foreground: 217 20% 77%;
 }
 
 @layer base {
@@ -59,11 +56,22 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: var(--font-body);
+    @apply bg-background text-foreground;
+    font-family: theme(fontFamily.body);
+    text-rendering: geometricPrecision;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: theme(fontFamily.heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }

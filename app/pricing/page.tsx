@@ -1,231 +1,269 @@
-'use client'
-
 import { PricingTable } from '@/components/blocks/PricingTable'
-import { FAQAccordion } from '@/components/blocks/FAQAccordion'
 import { TestimonialsAnimated } from '@/components/blocks/TestimonialsAnimated'
+import { FAQAccordion } from '@/components/blocks/FAQAccordion'
 import { CTAGradient } from '@/components/blocks/CTAGradient'
 import { TracingBeam } from '@/components/ui/effects/TracingBeam'
-import { motion } from 'framer-motion'
+import { ParallaxScroll } from '@/components/ui/effects/ParallaxScroll'
 
 export default function PricingPage() {
   return (
     <div className="bg-background text-foreground">
-      <section className="py-24 md:py-32">
+      {/* Hero */}
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
-              <h1 className="font-[family-name:var(--font-heading)] text-5xl md:text-7xl">
-                Transparent fee structures for serious matters.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <h1 className="font-[family-name:var(--font-heading)] text-5xl md:text-7xl leading-tight">
+                Transparent engagement options for corporate matters
               </h1>
-              <p className="text-muted-foreground leading-relaxed">
-                Choose the engagement model that matches your timeline and complexity. We prioritize clarity, scope
-                control, and predictable communication—so legal work supports business decisions instead of obscuring
-                them.
+              <p className="mt-6 text-muted-foreground leading-relaxed">
+                We scope work to the decision at hand. Choose a structured starting point, then
+                expand only where it adds value. Pricing is indicative and subject to conflicts
+                check, jurisdiction, and matter complexity.
               </p>
-
-              <div className="bg-muted rounded-xl shadow-md border border-border p-6">
-                <h2 className="font-[family-name:var(--font-heading)] text-2xl">Scope controls (standard)</h2>
-                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                  <li>• Defined deliverables and “done” criteria</li>
-                  <li>• Decision checkpoints to prevent delay costs</li>
-                  <li>• Workstream ownership to avoid duplicated review</li>
-                  <li>• Weekly executive brief with budget notes</li>
-                </ul>
+              <div className="mt-10 flex gap-4">
+                <a
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-5 py-3 text-sm"
+                >
+                  Get a scoped quote
+                </a>
+                <a
+                  href="#plans"
+                  className="inline-flex items-center justify-center rounded-xl border bg-card px-5 py-3 text-sm"
+                >
+                  See what’s included
+                </a>
               </div>
-            </motion.div>
+              <p className="mt-4 text-xs text-muted-foreground">
+                No results are guaranteed. Attorney Advertising.
+              </p>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: 0.05 }}
-              className="space-y-6"
-            >
-              <img
-                src="/images/hero.png"
-                alt="Pricing and scope controls"
-                className="w-full h-[420px] object-cover rounded-xl shadow-md border border-border"
-              />
-              <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                <div className="text-sm text-muted-foreground">Important note</div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Representative ranges; final pricing depends on scope, urgency, and document volume. All engagements
-                  require a signed engagement letter. Fees may be hourly, fixed, phased, or hybrid depending on matter
-                  needs.
-                </p>
+            <div className="lg:col-span-5">
+              <div className="rounded-xl border bg-card shadow-none overflow-hidden">
+                <img src="/images/hero.png" alt="Pricing and scoping" className="w-full h-72 object-cover" />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-24 md:py-32 bg-muted">
+      {/* Plans */}
+      <section className="py-20 md:py-28 bg-muted" id="plans">
         <div className="max-w-7xl mx-auto px-6">
           <PricingTable
-            headline="Engagement options"
-            subheadline="Representative ranges; final pricing depends on scope, urgency, and document volume."
+            headline="Plans designed for clarity and control"
+            subheadline="Select a starting engagement. Complex matters may require custom scoping after conflicts check."
             tiers={[
               {
-                name: 'Advisory Retainer',
-                price: '$7,500–$15,000',
-                period: '/ mo',
+                name: 'Executive Triage',
+                price: '$2,500',
+                period: 'one-time',
                 features: [
-                  'Partner office hours (scheduled)',
-                  'Contract and governance review',
-                  'Risk memos & decision support',
-                  'Response-time SLA options',
+                  '60–90 minute intake call',
+                  'Risk map + recommended path',
+                  'Document request list and timeline',
+                  'Follow-up call within 7 days',
                 ],
-                ctaLabel: 'Discuss Retainer',
+                ctaLabel: 'Start triage',
                 ctaHref: '/contact',
               },
               {
                 name: 'Transaction Sprint',
-                price: '$25,000–$85,000',
-                period: '',
-                highlighted: true,
+                price: 'From $12,500',
+                period: 'one-time',
                 features: [
-                  'Diligence triage & workstreams',
-                  'Negotiation and redlines',
-                  'Closing checklist management',
-                  'Post-close obligations tracker',
+                  'Deal strategy and diligence plan',
+                  'Negotiation support + redlines',
+                  'Closing checklist and coordination',
+                  'Partner-led weekly status cadence',
                 ],
-                ctaLabel: 'Plan a Deal Sprint',
+                ctaLabel: 'Scope my sprint',
                 ctaHref: '/contact',
+                highlighted: true,
               },
               {
-                name: 'Defense & Investigations',
-                price: '$15,000–$150,000+',
-                period: '',
+                name: 'General Counsel Desk',
+                price: 'From $7,500',
+                period: 'monthly',
                 features: [
-                  'Preservation & privilege protocol',
-                  'Witness prep and interviews',
-                  'Regulator response strategy',
-                  'Parallel proceeding coordination',
+                  'Monthly advisory hours',
+                  'Priority response window',
+                  'Template policies and governance support',
+                  'Quarterly risk review',
                 ],
-                ctaLabel: 'Request Defense Intake',
+                ctaLabel: 'Discuss retainer',
                 ctaHref: '/contact',
               },
             ]}
           />
+
+          <div className="mt-8 rounded-xl border bg-card p-5 shadow-none">
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Disclaimer: Pricing is indicative and subject to conflicts check, jurisdiction, and
+              matter complexity. No results are guaranteed.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
+      {/* Comparison (custom table) */}
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
           <TracingBeam>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-              <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
                 <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
-                  How we keep scope under control
+                  Compare engagements
                 </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  Predictability comes from process. We use guardrails that are common in operator-led environments:
-                  defined deliverables, decision checkpoints, and a reporting cadence that keeps stakeholders aligned.
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  Pick the option that matches your timeline and risk profile. If the matter changes
+                  midstream (e.g., an investigation expands), we’ll re-scope deliberately rather
+                  than letting work drift.
                 </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {[
-                    {
-                      t: 'Defined deliverables',
-                      d: 'We document what “done” means—drafts, filings, or closing packages—so review cycles don’t drift.',
-                    },
-                    {
-                      t: 'Decision checkpoints',
-                      d: 'You’ll know when a business decision is needed to avoid delay costs and last-minute rework.',
-                    },
-                    {
-                      t: 'Workstream ownership',
-                      d: 'Clear assignments prevent duplicated review, conflicting guidance, and untracked dependencies.',
-                    },
-                    {
-                      t: 'Weekly executive brief',
-                      d: 'Board-ready updates: risks, decisions, next steps, and budget notes—written for decision-makers.',
-                    },
-                  ].map((x) => (
-                    <div key={x.t} className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                      <h3 className="font-[family-name:var(--font-heading)] text-xl">{x.t}</h3>
-                      <p className="mt-2 text-muted-foreground leading-relaxed">{x.d}</p>
-                    </div>
-                  ))}
+                <div className="mt-8 rounded-xl border bg-card shadow-none overflow-hidden">
+                  <img
+                    src="/images/office.png"
+                    alt="Engagement comparison"
+                    className="w-full h-56 object-cover"
+                  />
                 </div>
               </div>
 
-              <div className="space-y-6">
-                <img
-                  src="/images/office.png"
-                  alt="Scope control and reporting"
-                  className="w-full h-72 object-cover rounded-xl shadow-md border border-border"
-                />
-                <div className="bg-muted rounded-xl shadow-md border border-border p-6">
-                  <div className="text-sm text-muted-foreground">Fine print</div>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    All engagements require a signed engagement letter. Fees may be hourly, fixed, phased, or hybrid
-                    depending on matter needs. If you have a strict cap, we can often prioritize workstreams and set
-                    decision points to stay within a defined budget where feasible.
-                  </p>
+              <div className="lg:col-span-7">
+                <div className="rounded-xl border bg-card shadow-none overflow-hidden">
+                  <div className="p-6 border-b">
+                    <p className="text-sm text-muted-foreground">
+                      Structured comparison (illustrative)
+                    </p>
+                  </div>
+                  <div className="p-6 overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left">
+                          <th className="py-3 pr-4 text-muted-foreground font-medium">Category</th>
+                          <th className="py-3 pr-4 font-medium">Executive Triage</th>
+                          <th className="py-3 pr-4 font-medium">Transaction Sprint</th>
+                          <th className="py-3 font-medium">General Counsel Desk</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-muted-foreground">
+                        {[
+                          { label: 'Best for', values: ['Urgent decisions', 'Deal phases', 'Ongoing support'] },
+                          { label: 'Partner-led', values: ['Yes', 'Yes', 'Yes'] },
+                          { label: 'Written strategy memo', values: ['Yes', 'Optional', 'Quarterly'] },
+                          { label: 'Negotiation support', values: ['Limited', 'Yes', 'As needed'] },
+                          { label: 'Litigation/investigation add-on', values: ['Assessment', 'By scope', 'By scope'] },
+                        ].map((row) => (
+                          <tr key={row.label} className="border-t">
+                            <td className="py-3 pr-4 text-foreground">{row.label}</td>
+                            <td className="py-3 pr-4">{row.values[0]}</td>
+                            <td className="py-3 pr-4">{row.values[1]}</td>
+                            <td className="py-3">{row.values[2]}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
+
+                <p className="mt-3 text-xs text-muted-foreground">
+                  We’ll confirm conflicts before engagement. This table is for planning and is not a
+                  guarantee of scope.
+                </p>
               </div>
             </div>
           </TracingBeam>
         </div>
       </section>
 
-      <section className="py-24 md:py-32 bg-muted">
+      {/* Testimonials + gallery */}
+      <section className="py-20 md:py-28 bg-muted">
         <div className="max-w-7xl mx-auto px-6">
-          <TestimonialsAnimated
-            headline="What clients value most"
-            subheadline="Consistency, clarity, and calm execution."
-            testimonials={[
-              {
-                quote:
-                  'The scope stayed tight, and we always knew what decisions were ours versus legal execution.',
-                name: 'VP, Corporate Development',
-                role: 'Healthcare services',
-                imageUrl: '/images/team-1.png',
-              },
-              {
-                quote: 'They communicated like operators—weekly briefs, clear risks, and no theatrics.',
-                name: 'CEO',
-                role: 'SaaS company',
-                imageUrl: '/images/team-2.png',
-              },
-              {
-                quote: 'Their approach reduced noise and helped leadership focus on the facts.',
-                name: 'Outside Director',
-                role: 'Public company',
-                imageUrl: '/images/team-3.png',
-              },
-            ]}
-          />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-6">
+              <TestimonialsAnimated
+                headline="Why clients choose structured pricing"
+                subheadline="Predictability without sacrificing senior attention."
+                testimonials={[
+                  {
+                    quote:
+                      'The triage engagement gave us clarity fast—options, risks, and a timeline we could execute.',
+                    name: 'COO',
+                    role: 'Industrial services',
+                    company: 'Client',
+                    imageUrl: '/images/team-1.png',
+                  },
+                  {
+                    quote: 'Their sprint model kept negotiations moving and prevented scope creep.',
+                    name: 'Director, Legal Ops',
+                    role: 'SaaS company',
+                    company: 'Client',
+                    imageUrl: '/images/team-2.png',
+                  },
+                  {
+                    quote:
+                      'We needed a partner-level sounding board month to month. The retainer fit perfectly.',
+                    name: 'Head of Legal',
+                    role: 'Consumer products',
+                    company: 'Client',
+                    imageUrl: '/images/team-3.png',
+                  },
+                ]}
+              />
+              <p className="mt-3 text-xs text-muted-foreground">
+                Testimonials are sample placeholders; replace with verified client quotes and permissions.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="max-w-3xl">
+                <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
+                  Predictability with room for judgment
+                </h2>
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  Structured pricing works when the team is disciplined about scoping, documentation,
+                  and communication. We use defined deliverables, clear ownership, and written
+                  next-step recommendations so leadership can decide quickly.
+                </p>
+              </div>
+              <div className="mt-8">
+                <ParallaxScroll
+                  images={[
+                    '/images/meeting.png',
+                    '/images/handshake.png',
+                    '/images/team-1.png',
+                    '/images/team-2.png',
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
+      {/* FAQ */}
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
           <FAQAccordion
             headline="Pricing FAQ"
-            subheadline="A few practical details before we start."
+            subheadline="A few practical details before you reach out."
             items={[
               {
-                question: 'Do you offer fixed fees?',
+                question: 'Do you bill hourly?',
                 answer:
-                  'Yes—commonly for defined transaction phases, targeted investigations support, or discrete motion practice. We’ll propose a scope-based structure after intake.',
+                  'Yes when appropriate, but we prefer scoped engagements for predictability. We’ll recommend the structure that best matches the matter and timeline.',
               },
               {
-                question: 'Can you work with a capped budget?',
+                question: 'Can you coordinate with our existing counsel?',
                 answer:
-                  'Often, yes. We can prioritize workstreams and set decision checkpoints to stay within a cap where feasible, with clear documentation of what is included and excluded.',
+                  'Yes. We can provide strategy, negotiation support, or discrete workstreams alongside existing teams—especially when time is tight or narrative control is critical.',
               },
               {
-                question: 'What’s included in a retainer?',
+                question: 'Do you offer contingency arrangements?',
                 answer:
-                  'Retainers typically cover ongoing advisory, governance support, and contract review, with clear exclusions for major transactions or litigation phases.',
+                  'Typically no for corporate matters. If a hybrid structure makes sense for the risk profile, we can discuss during scoping after conflicts check.',
               },
             ]}
           />
@@ -233,12 +271,10 @@ export default function PricingPage() {
       </section>
 
       <CTAGradient
-        headline="Want a fee estimate tied to your timeline?"
-        description="Send a brief summary (no sensitive details). We’ll confirm conflicts and propose a next-step call with a scoped estimate."
-        ctaLabel="Get a Fee Estimate"
+        headline="Get a scoped plan in 48 hours"
+        description="Start with triage. Expand only if it changes the outcome."
+        ctaLabel="Request consultation"
         ctaHref="/contact"
-        secondaryCtaLabel="Explore Practice Areas"
-        secondaryCtaHref="/practice-areas"
       />
     </div>
   )

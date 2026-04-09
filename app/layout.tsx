@@ -1,7 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import { Open_Sans, Merriweather } from 'next/font/google'
-import { NavbarFloating } from '@/components/blocks/NavbarFloating'
+import { NavbarReveal } from '@/components/blocks/NavbarReveal'
 import { FooterMultiColumn } from '@/components/blocks/FooterMultiColumn'
 
 const bodyFont = Open_Sans({
@@ -12,22 +12,24 @@ const bodyFont = Open_Sans({
 
 const headingFont = Merriweather({
   subsets: ['latin'],
-  weight: ['300', '400', '700', '900'],
   variable: '--font-heading',
+  weight: ['300', '400', '700', '900'],
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: 'Vanguard Legal Partners | Corporate Law Firm in Chicago',
   description:
-    'Vanguard Legal Partners is a Chicago corporate law firm focused on M&A, corporate restructuring, securities litigation, and white-collar defense. Request a confidential consultation.',
+    'Vanguard Legal Partners is a Chicago corporate law firm handling mergers & acquisitions, corporate restructuring, securities litigation, and white-collar defense. Partner-led counsel for high-stakes matters.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${bodyFont.className} ${headingFont.variable} bg-background text-foreground`}>
-        <NavbarFloating
+      <body
+        className={`${bodyFont.className} ${headingFont.variable} bg-background text-foreground antialiased`}
+      >
+        <NavbarReveal
           logo="Vanguard Legal Partners"
           navItems={[
             { label: 'Home', href: '/' },
@@ -36,42 +38,45 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             { label: 'About', href: '/about' },
             { label: 'Contact', href: '/contact' },
           ]}
-          ctaLabel="Confidential Consultation"
+          ctaLabel="Consultation"
           ctaHref="/contact"
         />
         <main>{children}</main>
         <FooterMultiColumn
           brand="Vanguard Legal Partners"
-          description="Corporate counsel for high-stakes decisions. We advise boards, founders, and executives through transactions, disputes, and investigations with senior-led execution and disciplined communication."
+          description="Decisive corporate counsel for high-stakes moments. Partner-led strategy for transactions, restructuring, disputes, and investigations—built for speed, discretion, and defensible outcomes."
           columns={[
             {
-              title: 'Firm',
+              title: 'Vanguard Legal Partners',
               links: [
-                { label: 'About', href: '/about' },
+                { label: 'Chicago, Illinois', href: '/contact' },
+                {
+                  label: 'intake@vanguardlegalpartners.com',
+                  href: 'mailto:intake@vanguardlegalpartners.com',
+                },
+                { label: '(312) 555-0147', href: 'tel:13125550147' },
+              ],
+            },
+            {
+              title: 'Navigate',
+              links: [
+                { label: 'Home', href: '/' },
                 { label: 'Practice Areas', href: '/practice-areas' },
                 { label: 'Pricing', href: '/pricing' },
+                { label: 'About', href: '/about' },
                 { label: 'Contact', href: '/contact' },
               ],
             },
             {
-              title: 'Practice Areas',
+              title: 'Disclosures',
               links: [
-                { label: 'Mergers & Acquisitions', href: '/practice-areas#ma' },
-                { label: 'Corporate Restructuring', href: '/practice-areas#restructuring' },
-                { label: 'Securities Litigation', href: '/practice-areas#litigation-defense' },
-                { label: 'White-Collar Defense', href: '/practice-areas#litigation-defense' },
-              ],
-            },
-            {
-              title: 'Contact',
-              links: [
-                { label: '+1 (312) 555-0148', href: 'tel:+13125550148' },
-                { label: 'intake@vanguardlegalpartners.com', href: 'mailto:intake@vanguardlegalpartners.com' },
-                { label: '200 W Madison St, Suite 2100, Chicago, IL 60606', href: '/contact#office' },
+                { label: 'No attorney-client relationship by website use', href: '#' },
+                { label: 'Do not send confidential information via forms', href: '#' },
+                { label: 'Results depend on facts and law', href: '#' },
               ],
             },
           ]}
-          copyright="© 2026 Vanguard Legal Partners. Attorney advertising. Prior results do not guarantee a similar outcome. This website is for informational purposes only and does not constitute legal advice."
+          copyright="© 2026 Vanguard Legal Partners. All rights reserved. Attorney Advertising: Prior results do not guarantee a similar outcome."
         />
       </body>
     </html>

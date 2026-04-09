@@ -1,199 +1,183 @@
-'use client'
-
 import { HeroSpotlight } from '@/components/blocks/HeroSpotlight'
-import { FeaturesGrid } from '@/components/blocks/FeaturesGrid'
+import { CTAGradient } from '@/components/blocks/CTAGradient'
 import { TeamGrid } from '@/components/blocks/TeamGrid'
 import { StatsCounter } from '@/components/blocks/StatsCounter'
 import { TestimonialsAnimated } from '@/components/blocks/TestimonialsAnimated'
 import { ContactForm } from '@/components/blocks/ContactForm'
-import { CTAGradient } from '@/components/blocks/CTAGradient'
-
-import { BentoGrid, BentoGridItem } from '@/components/ui/effects/BentoGrid'
-import { StickyScroll as StickyScrollReveal } from '@/components/ui/effects/StickyScrollReveal'
 import { TracingBeam } from '@/components/ui/effects/TracingBeam'
-import { InfiniteMovingCards } from '@/components/ui/effects/InfiniteMovingCards'
-
-import { motion } from 'framer-motion'
+import { StickyScroll as StickyScrollReveal } from '@/components/ui/effects/StickyScrollReveal'
+import { ParallaxScroll } from '@/components/ui/effects/ParallaxScroll'
 
 export default function HomePage() {
   return (
     <div className="bg-background text-foreground">
       <HeroSpotlight
-        headline="Chicago corporate law for transactions, disputes, and crises."
-        subheadline="Vanguard Legal Partners advises boards, founders, and executives through M&A, restructuring, securities litigation, and white-collar defense—when the margin for error is zero."
-        primaryCta={{ label: 'Request a Confidential Consultation', href: '/contact' }}
-        secondaryCta={{ label: 'Explore Practice Areas', href: '/practice-areas' }}
+        headline="Corporate law counsel built for boardroom pressure."
+        subheadline="Vanguard Legal Partners advises Chicago-based and national organizations on M&A, restructuring, securities litigation, and white-collar defense—where outcomes, timing, and discretion matter."
+        primaryCta={{ label: 'Request a consultation', href: '/contact' }}
+        secondaryCta={{ label: 'Explore practice areas', href: '/practice-areas' }}
       />
 
-      {/* Trust + visual anchor */}
-      <section className="py-24 md:py-32">
+      {/* Trust + quick context */}
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7">
               <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
-                Boardroom-ready counsel, built for high-pressure timelines
+                Decisive counsel for moments that can’t drift.
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                When a transaction accelerates, a subpoena arrives, or a dispute threatens enterprise value, you need
-                counsel that can triage risk quickly and execute with discipline. Our team is structured around senior
-                ownership, written decision points, and predictable reporting—so leadership stays aligned and the record
-                stays clean.
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                When timelines compress and scrutiny rises, legal work has to be more than technically
+                correct—it must be organized, defensible, and aligned to executive decision cycles.
+                We operate with conservative process, clean documentation, and partner-level
+                accountability from intake through resolution.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
-                  { k: 'Senior-led matters', v: 'Partner accountable for strategy and delivery' },
-                  { k: 'Deadline-driven', v: 'Workstreams organized like a project plan' },
-                  { k: 'Discreet intake', v: 'Privilege-aware workflows from day one' },
-                ].map((item) => (
-                  <div key={item.k} className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-4">
-                    <div className="text-sm text-muted-foreground">{item.k}</div>
-                    <div className="mt-2 text-sm leading-snug">{item.v}</div>
+                  'Chicago corporate counsel',
+                  'Confidential & conflict-checked intake',
+                  'Partner-led strategy',
+                ].map((badge) => (
+                  <div
+                    key={badge}
+                    className="rounded-xl border bg-card text-card-foreground px-4 py-3 shadow-none"
+                  >
+                    <p className="text-sm">{badge}</p>
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: 0.05 }}
-              className="relative"
-            >
-              <img
-                src="/images/hero.png"
-                alt="Chicago corporate legal counsel"
-                className="w-full h-[420px] object-cover rounded-xl shadow-md border border-border"
-              />
-              <div className="mt-6 bg-muted rounded-xl shadow-md border border-border p-5">
-                <div className="text-sm text-muted-foreground">Typical first-call outcomes</div>
-                <ul className="mt-3 space-y-2 text-sm">
-                  <li>• A prioritized document list tailored to your matter type</li>
-                  <li>• A risk map with decision points and timing constraints</li>
-                  <li>• A proposed communication cadence for executives and the board</li>
-                </ul>
+            <div className="lg:col-span-5">
+              <div className="rounded-xl border bg-card shadow-none overflow-hidden">
+                <img
+                  src="/images/hero.png"
+                  alt="Boardroom-ready corporate counsel"
+                  className="w-full h-64 object-cover"
+                />
+                <div className="p-6">
+                  <p className="text-sm text-muted-foreground">
+                    We focus on controllables: leverage, timing, narrative, and risk containment—so
+                    leaders can act with confidence under pressure.
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-3">
+                    {[
+                      { label: 'M&A', detail: 'Deal structuring, diligence, negotiation' },
+                      { label: 'Restructuring', detail: 'Turnaround planning, creditor strategy' },
+                      { label: 'Litigation', detail: 'Securities & regulatory disputes' },
+                      { label: 'Defense', detail: 'White-collar investigations' },
+                    ].map((h) => (
+                      <div key={h.label} className="rounded-xl border bg-muted px-4 py-3">
+                        <p className="text-sm font-medium">{h.label}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{h.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </motion.div>
+
+              <p className="mt-3 text-xs text-muted-foreground">
+                Attorney Advertising. This website provides general information and does not
+                constitute legal advice.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Practice areas (Sticky reveal required) */}
-      <section id="practice-areas" className="py-24 md:py-32 bg-muted">
+      {/* Practice areas (sticky reveal) */}
+      <section className="py-20 md:py-28 bg-muted">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10"
-          >
+          <div className="max-w-3xl">
             <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
-              Focused practice. Full-spectrum support.
+              Practice areas for complex corporate exposure
             </h2>
-            <p className="mt-3 text-muted-foreground leading-relaxed max-w-3xl">
-              Four core disciplines, coordinated as one team—so you move faster with fewer surprises. We structure each
-              engagement around clear workstreams, documented decisions, and senior oversight from intake to resolution.
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Focused capabilities with senior-level attention—built to protect enterprise value and
+              reputation. We scope to the decision at hand, then execute with a lean team and a
+              clear cadence.
             </p>
-          </motion.div>
+          </div>
 
-          <StickyScrollReveal
-            content={[
-              {
-                title: 'Mergers & Acquisitions',
-                description:
-                  'Deal structuring, diligence, negotiations, and closing management for strategic and sponsor-backed transactions. We run the process like a disciplined project: risk triage, redlines that protect downside, and a closing package that stands up later.',
-                content: (
-                  <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                    <div className="text-sm text-muted-foreground">Common deliverables</div>
-                    <ul className="mt-3 space-y-2 text-sm">
-                      <li>• LOIs, purchase agreements, earn-outs</li>
-                      <li>• Diligence workstreams & risk triage</li>
-                      <li>• Regulatory and closing checklists</li>
-                    </ul>
-                  </div>
-                ),
-              },
-              {
-                title: 'Corporate Restructuring',
-                description:
-                  'Stabilize operations, protect enterprise value, and negotiate from strength in distressed scenarios. We help leadership maintain optionality while aligning lenders, investors, and key counterparties around a workable plan.',
-                content: (
-                  <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                    <div className="text-sm text-muted-foreground">Where we add leverage</div>
-                    <ul className="mt-3 space-y-2 text-sm">
-                      <li>• Workout negotiations</li>
-                      <li>• Creditor strategy and documentation</li>
-                      <li>• Governance and stakeholder alignment</li>
-                    </ul>
-                  </div>
-                ),
-              },
-              {
-                title: 'Securities Litigation',
-                description:
-                  'Defense strategy that narrows issues early and protects reputational outcomes. We support boards and executives with motion practice, internal investigation coordination, and disclosure/governance defense grounded in the record.',
-                content: (
-                  <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                    <div className="text-sm text-muted-foreground">Typical matters</div>
-                    <ul className="mt-3 space-y-2 text-sm">
-                      <li>• Class actions and derivative suits</li>
-                      <li>• Internal investigations support</li>
-                      <li>• Disclosure and governance defense</li>
-                    </ul>
-                  </div>
-                ),
-              },
-              {
-                title: 'White-Collar Defense',
-                description:
-                  'Crisis counsel and defense posture for investigations, subpoenas, and enforcement actions. We prioritize preservation, privilege protocols, and a document-first strategy that keeps leadership aligned under pressure.',
-                content: (
-                  <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                    <div className="text-sm text-muted-foreground">First 72 hours</div>
-                    <ul className="mt-3 space-y-2 text-sm">
-                      <li>• DOJ/SEC response strategy</li>
-                      <li>• Interview preparation & privilege protocols</li>
-                      <li>• Parallel civil/criminal coordination</li>
-                    </ul>
-                  </div>
-                ),
-              },
-            ]}
-          />
-
-          <div className="mt-12">
-            <FeaturesGrid
-              badge="Practice coverage"
-              headline="Coordinated execution, not siloed advice"
-              subheadline="We build a single plan across stakeholders, documents, and deadlines—then keep it updated as facts develop."
-              features={[
+          <div className="mt-10">
+            <StickyScrollReveal
+              content={[
                 {
-                  title: 'Workstream model',
+                  title: 'Mergers & Acquisitions',
                   description:
-                    'Clear ownership for diligence, drafting, negotiations, and stakeholder communications to avoid duplication and drift.',
+                    'Deal strategy, diligence, LOIs, definitive agreements, and closing execution for buyers, sellers, and investors. We keep velocity without conceding protections.',
+                  content: (
+                    <div className="rounded-xl border bg-card p-6 shadow-none">
+                      <img
+                        src="/images/office.png"
+                        alt="M&A diligence and negotiation"
+                        className="w-full h-48 object-cover rounded-xl"
+                      />
+                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <li>• Asset and stock transactions</li>
+                        <li>• Representations & warranties strategy</li>
+                        <li>• Antitrust and regulatory coordination</li>
+                      </ul>
+                    </div>
+                  ),
                 },
                 {
-                  title: 'Decision checkpoints',
+                  title: 'Corporate Restructuring',
                   description:
-                    'We surface business decisions early—so leadership can choose a path before costs or exposure compound.',
+                    'Advising boards, management, and stakeholders through operational and financial stress with disciplined planning and documentation built for scrutiny.',
+                  content: (
+                    <div className="rounded-xl border bg-card p-6 shadow-none">
+                      <img
+                        src="/images/meeting.png"
+                        alt="Restructuring strategy session"
+                        className="w-full h-48 object-cover rounded-xl"
+                      />
+                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <li>• Out-of-court workouts</li>
+                        <li>• Creditor negotiations</li>
+                        <li>• Governance and fiduciary guidance</li>
+                      </ul>
+                    </div>
+                  ),
                 },
                 {
-                  title: 'Board-ready reporting',
+                  title: 'Securities Litigation',
                   description:
-                    'Weekly executive briefs with risks, decisions, next steps, and budget notes—written for non-lawyers.',
+                    'Defense and risk management across securities disputes, disclosure issues, and enforcement-adjacent matters with disciplined motion practice.',
+                  content: (
+                    <div className="rounded-xl border bg-card p-6 shadow-none">
+                      <img
+                        src="/images/handshake.png"
+                        alt="Securities litigation preparation"
+                        className="w-full h-48 object-cover rounded-xl"
+                      />
+                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <li>• Motion practice and strategy</li>
+                        <li>• Internal reviews and disclosures</li>
+                        <li>• Settlement positioning</li>
+                      </ul>
+                    </div>
+                  ),
                 },
                 {
-                  title: 'Record discipline',
+                  title: 'White-Collar Defense',
                   description:
-                    'Minutes, resolutions, preservation steps, and privilege protocols designed to withstand later scrutiny.',
+                    'Discreet counsel for investigations, subpoenas, and enforcement actions—protecting individuals and institutions with a clear plan for each stage.',
+                  content: (
+                    <div className="rounded-xl border bg-card p-6 shadow-none">
+                      <img
+                        src="/images/team-1.png"
+                        alt="Investigation response planning"
+                        className="w-full h-48 object-cover rounded-xl"
+                      />
+                      <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                        <li>• Internal investigations</li>
+                        <li>• Regulatory response planning</li>
+                        <li>• Crisis communications coordination</li>
+                      </ul>
+                    </div>
+                  ),
                 },
               ]}
             />
@@ -201,244 +185,246 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Attorneys */}
-      <section id="attorneys" className="py-24 md:py-32">
+      {/* Attorneys (team) */}
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
           <TeamGrid
-            headline="Senior-led. Outcome-driven."
-            subheadline="Every matter is led by experienced attorneys with disciplined communication and clear accountability."
+            headline="Partner-led representation"
+            subheadline="You work directly with senior attorneys—no handoffs, no ambiguity, no wasted motion. Attorney profiles are representative for design; replace with firm bios and credentials."
             members={[
               {
-                name: 'Elena Marwick',
-                role: 'Partner, M&A',
-                bio: 'Advises middle-market and strategic buyers on acquisitions, carve-outs, and cross-border deal execution. Known for pragmatic redlines and disciplined closing management.',
+                name: 'Evelyn Hart, J.D.',
+                role: 'Managing Partner • M&A + Governance',
+                bio: 'Advises boards and deal teams on transactions, fiduciary duties, and negotiation strategy with a disciplined, outcomes-first approach.',
                 imageUrl: '/images/team-1.png',
               },
               {
-                name: 'Darius Cole',
-                role: 'Partner, Restructuring',
-                bio: 'Leads creditor and company-side restructurings with an emphasis on preserving enterprise value and optionality. Focused on stakeholder alignment and enforceable documentation.',
+                name: 'Marcus Lin, J.D.',
+                role: 'Partner • Restructuring + Special Situations',
+                bio: 'Counsels management and stakeholders through restructuring scenarios with pragmatic planning and creditor strategy.',
                 imageUrl: '/images/team-2.png',
               },
               {
-                name: 'Priya Nand',
-                role: 'Partner, Litigation',
-                bio: 'Defends securities and complex commercial disputes with a record of early issue narrowing and strategic motion practice. Fact-first, narrative-aware, and trial-ready.',
+                name: 'Priya Desai, J.D.',
+                role: 'Partner • Securities Litigation',
+                bio: 'Defends corporate clients in securities disputes and enforcement-adjacent matters with strong motion practice and careful narrative control.',
                 imageUrl: '/images/team-3.png',
+              },
+              {
+                name: 'Jonah Reyes, J.D.',
+                role: 'Partner • White-Collar Defense',
+                bio: 'Guides clients through investigations and enforcement exposure with discretion, speed, and a clear plan for each stage.',
+                imageUrl: '/images/team-1.png',
               },
             ]}
           />
+        </div>
+      </section>
 
-          <div className="mt-10 bg-muted rounded-xl shadow-md border border-border p-6">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-              <div className="lg:col-span-2">
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl">How we run matters</h3>
-                <p className="mt-2 text-muted-foreground leading-relaxed">
-                  We treat each engagement like an operating plan: define scope, assign owners, document decisions, and
-                  report on cadence. The result is fewer surprises, cleaner records, and a leadership team that stays in
-                  control—even when facts shift.
-                </p>
+      {/* Case results (stats) */}
+      <section className="py-20 md:py-28 bg-muted">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5">
+              <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
+                Measured, defensible outcomes
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                We focus on controllables: leverage, timing, narrative, and risk containment. Below
+                are illustrative result categories and metrics to show how we think about scope,
+                cadence, and accountability.
+              </p>
+              <p className="mt-4 text-xs text-muted-foreground">
+                Past results and illustrative metrics do not guarantee future outcomes.
+              </p>
+              <div className="mt-8 rounded-xl border bg-card shadow-none overflow-hidden">
+                <img
+                  src="/images/team-2.png"
+                  alt="Documentation and risk control"
+                  className="w-full h-56 object-cover"
+                />
               </div>
-              <img
-                src="/images/office.png"
-                alt="Disciplined legal execution"
-                className="w-full h-44 object-cover rounded-xl shadow-md border border-border"
+            </div>
+
+            <div className="lg:col-span-7">
+              <StatsCounter
+                stats={[
+                  { label: 'Transaction value advised', value: 3.2, suffix: 'B+' },
+                  { label: 'Restructuring matters', value: 120, suffix: '+' },
+                  { label: 'Litigation milestones', value: 90, suffix: '+' },
+                  { label: 'Investigation response time', value: 24, suffix: '–48h' },
+                ]}
               />
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  {
+                    title: 'Transaction value advised',
+                    detail:
+                      'Aggregate deal size across mid-market and strategic transactions (illustrative).',
+                  },
+                  {
+                    title: 'Restructuring matters',
+                    detail:
+                      'Workouts, creditor negotiations, and governance advisory (illustrative).',
+                  },
+                  {
+                    title: 'Litigation milestones',
+                    detail:
+                      'Key motions, dismissals, and favorable resolutions (illustrative).',
+                  },
+                  {
+                    title: 'Investigation response time',
+                    detail:
+                      'Typical initial triage and response planning window (illustrative).',
+                  },
+                ].map((x) => (
+                  <div key={x.title} className="rounded-xl border bg-card p-5 shadow-none">
+                    <p className="text-sm font-medium">{x.title}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">{x.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Case results / metrics */}
-      <section id="case-results" className="py-24 md:py-32 bg-muted">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6 }}
-            className="mb-10"
-          >
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
-              Measured performance, clearly communicated.
-            </h2>
-            <p className="mt-3 text-muted-foreground leading-relaxed max-w-3xl">
-              Representative outcomes and operational metrics that reflect how we work—efficiently and with discipline.
-              Results and metrics are representative and do not guarantee similar outcomes.
-            </p>
-          </motion.div>
-
-          <StatsCounter
-            stats={[
-              { label: 'Median diligence turnaround', value: '10–14', suffix: ' days' },
-              { label: 'Early-stage litigation resolution', value: '60', suffix: '%' },
-              { label: 'Crisis response window', value: '< 24', suffix: ' hours' },
-              { label: 'Executive brief cadence', value: 'Weekly' },
-            ]}
-          />
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {
-                title: 'Diligence workstreams & risk triage',
-                desc: 'For mid-market transactions, we organize diligence by risk category and decision impact—so leadership sees the “why” behind requests and can approve tradeoffs quickly.',
-              },
-              {
-                title: 'Motion-first litigation posture',
-                desc: 'Where appropriate, we pursue early narrowing through targeted motions and record development to reduce discovery burden and protect reputational outcomes.',
-              },
-              {
-                title: '24-hour crisis intake framework',
-                desc: 'Initial action plan, preservation steps, and communication protocol designed to keep the leadership team aligned and reduce cross-risk in parallel proceedings.',
-              },
-              {
-                title: 'Weekly board-ready executive briefs',
-                desc: 'A consistent format: risks, decisions, next steps, and budget notes. The goal is clarity—not volume.',
-              },
-            ].map((c) => (
-              <div key={c.title} className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                <h3 className="font-[family-name:var(--font-heading)] text-xl">{c.title}</h3>
-                <p className="mt-2 text-muted-foreground leading-relaxed">{c.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials (TracingBeam wrapper required) */}
-      <section id="testimonials" className="py-24 md:py-32">
+      {/* Testimonials (TracingBeam + animated) */}
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6">
           <TracingBeam>
-            <div className="space-y-10">
-              <TestimonialsAnimated
-                headline="Trusted when it matters most."
-                subheadline="Clients choose Vanguard for clarity under pressure and a steady hand in complex environments."
-                testimonials={[
-                  {
-                    quote:
-                      'They ran the deal like a disciplined project—clear risks, clear options, no surprises at closing.',
-                    name: 'General Counsel',
-                    role: 'Mid-market manufacturing company',
-                    imageUrl: '/images/team-1.png',
-                  },
-                  {
-                    quote:
-                      'In a fast-moving investigation, their document strategy and communication protocol kept leadership aligned.',
-                    name: 'Chief Compliance Officer',
-                    role: 'Financial services firm',
-                    imageUrl: '/images/team-2.png',
-                  },
-                  {
-                    quote:
-                      'They narrowed the case early and positioned us for a pragmatic resolution without reputational fallout.',
-                    name: 'Board Chair',
-                    role: 'Public company',
-                    imageUrl: '/images/team-3.png',
-                  },
-                ]}
-              />
-
-              <div className="bg-muted rounded-xl shadow-md border border-border p-6">
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl">What clients tend to value</h3>
-                <p className="mt-2 text-muted-foreground leading-relaxed">
-                  The common thread is operational clarity: a matter owner, a plan, and a cadence. The goal isn’t to make
-                  problems feel dramatic—it’s to reduce uncertainty, protect value, and keep leadership focused on the
-                  decisions that actually move outcomes.
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
+                <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
+                  Trusted by executives and in-house teams
+                </h2>
+                <p className="mt-4 text-muted-foreground leading-relaxed">
+                  Clear counsel, decisive execution, and calm under pressure. Testimonials shown are
+                  sample placeholders; replace with verified client quotes and permissions.
                 </p>
 
-                <div className="mt-6">
-                  <InfiniteMovingCards
-                    direction="left"
-                    speed="normal"
-                    items={[
-                      { quote: 'Clear risks. Clear options. No surprises.', name: 'General Counsel', title: 'M&A' },
-                      { quote: 'Document-first strategy under pressure.', name: 'CCO', title: 'Investigations' },
-                      { quote: 'Early narrowing, pragmatic resolution.', name: 'Board Chair', title: 'Litigation' },
-                      { quote: 'Weekly briefs that leadership can use.', name: 'CFO', title: 'Restructuring' },
-                    ]}
-                  />
+                <div className="mt-8 rounded-xl border bg-card p-6 shadow-none">
+                  <p className="text-sm leading-relaxed">
+                    “Vanguard brought immediate structure to a complex situation—tight timelines,
+                    high scrutiny, and zero room for error. Their guidance was direct and practical.”
+                  </p>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    — General Counsel, Mid-market manufacturing company
+                  </p>
                 </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <TestimonialsAnimated
+                  headline="Client feedback"
+                  subheadline="A consistent theme: disciplined process, partner ownership, and clear recommendations."
+                  testimonials={[
+                    {
+                      quote:
+                        'They negotiated with precision and kept the deal moving without sacrificing protections.',
+                      name: 'VP, Corporate Development',
+                      role: 'Technology services firm',
+                      company: 'Client',
+                      imageUrl: '/images/team-2.png',
+                    },
+                    {
+                      quote:
+                        'When an investigation surfaced, they handled triage and messaging with discretion and speed.',
+                      name: 'Chief Compliance Officer',
+                      role: 'Financial services',
+                      company: 'Client',
+                      imageUrl: '/images/team-3.png',
+                    },
+                    {
+                      quote:
+                        'Strategic, responsive, and partner-led—exactly what we needed during restructuring.',
+                      name: 'CFO',
+                      role: 'Healthcare operator',
+                      company: 'Client',
+                      imageUrl: '/images/team-1.png',
+                    },
+                  ]}
+                />
               </div>
             </div>
           </TracingBeam>
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="py-24 md:py-32 bg-muted">
+      {/* Image gallery (parallax) */}
+      <section className="py-20 md:py-28 bg-muted">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
-              <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">Confidential consultation.</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Share the essentials. We’ll respond promptly with next steps and a proposed plan of action. Please do not
-                include confidential or time-sensitive information until an engagement is confirmed.
+          <div className="max-w-3xl">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
+              Built for discretion and documentation
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Our work product is designed to stand up to scrutiny—board-ready memos, clean
+              negotiation trails, and privilege-aware investigation workflows.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ParallaxScroll
+              images={[
+                '/images/team-3.png',
+                '/images/hero.png',
+                '/images/office.png',
+                '/images/meeting.png',
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="py-20 md:py-28" id="contact">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5">
+              <h2 className="font-[family-name:var(--font-heading)] text-3xl md:text-4xl">
+                Request a confidential consultation
+              </h2>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Share the basics. We’ll follow up to confirm conflicts, scope, and next steps. No
+                sensitive details in the form.
               </p>
 
-              <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
-                <div className="text-sm text-muted-foreground">Chicago office</div>
-                <div className="mt-3 space-y-2 text-sm">
-                  <div>
-                    <span className="text-muted-foreground">Phone:</span>{' '}
-                    <a className="underline" href="tel:+13125550148">
-                      +1 (312) 555-0148
-                    </a>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">Email:</span>{' '}
-                    <a className="underline" href="mailto:intake@vanguardlegalpartners.com">
-                      intake@vanguardlegalpartners.com
-                    </a>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">Address:</span> 200 W Madison St, Suite 2100, Chicago, IL
-                    60606
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">Hours:</span> Mon–Fri, 8:30am–6:30pm CT
-                  </div>
-                </div>
+              <div className="mt-8 rounded-xl border bg-card shadow-none overflow-hidden">
+                <img
+                  src="/images/handshake.png"
+                  alt="Chicago office consultation"
+                  className="w-full h-56 object-cover"
+                />
               </div>
+            </div>
 
-              <img
-                src="/images/meeting.png"
-                alt="Vanguard Legal Partners office"
-                className="w-full h-56 object-cover rounded-xl shadow-md border border-border"
-              />
-            </motion.div>
-
-            <div className="bg-card text-card-foreground rounded-xl shadow-md border border-border p-6">
+            <div className="lg:col-span-7">
               <ContactForm
-                headline="Request a confidential intake"
-                subheadline="Do not include confidential or privileged information. Sending this form does not create an attorney-client relationship."
+                headline="Intake request"
+                subheadline="Submitting this form does not create an attorney-client relationship. Do not include confidential information."
                 contactInfo={[
-                  { label: 'Phone', value: '+1 (312) 555-0148' },
+                  { label: 'Office', value: 'Chicago, IL' },
                   { label: 'Email', value: 'intake@vanguardlegalpartners.com' },
-                  { label: 'Office', value: '200 W Madison St, Suite 2100, Chicago' },
+                  { label: 'Phone', value: '(312) 555-0147' },
+                  { label: 'Hours', value: 'Mon–Fri, 8:30am–6:00pm CT' },
                 ]}
               />
-              <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
-                Privacy note: Do not include confidential or time-sensitive information. Sending this form does not
-                create an attorney-client relationship.
+              <p className="mt-3 text-xs text-muted-foreground">
+                Note: Form submission is client-side only. We will confirm conflicts before
+                discussing sensitive facts.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA (required end section) */}
+      {/* Final CTA */}
       <CTAGradient
-        headline="Need counsel for a time-sensitive matter?"
-        description="We can provide an initial plan of action after a brief intake call—focused on risks, decision points, and next steps."
-        ctaLabel="Request a Confidential Consultation"
+        headline="Need a decisive plan this week?"
+        description="We’ll help you clarify options, control risk, and move forward with confidence—starting with a conflict-checked intake and a partner-led strategy call."
+        ctaLabel="Request a consultation"
         ctaHref="/contact"
-        secondaryCtaLabel="Explore Practice Areas"
+        secondaryCtaLabel="Explore practice areas"
         secondaryCtaHref="/practice-areas"
       />
     </div>
